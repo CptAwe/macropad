@@ -1,0 +1,93 @@
+#include <Arduino.h>
+#include "Keyboard.h"
+
+// #include <helpers.h>
+
+#define RXLED 17
+
+int LAYOUT[4][4] = {
+  {15, 14, 16, 10},
+  { 8 , 7,  6},
+  { 5,  4,  3},
+  {     2    }
+};
+int VAR_RESIST_PIN = A0;
+
+int PRESSED[4][4] = {
+  {0, 0, 0, 0},
+  {0, 0, 0},
+  {0, 0, 0},
+  {   0   }
+};
+
+String EFFECTS[4][4] = {
+  {"0", "1", "2", "3"},
+  {"4", "5", "6"},
+  {"7", "8", "9"},
+  {    "10"   }
+};
+
+int DEBUG_SWITCH_PIN = 2;
+
+void registerKeys() {
+  /**
+   * Populate the PRESSED array that saves what key was pressed
+   */
+  for (int i=0; i<= 3; i++) {
+    int row_size = sizeof(LAYOUT[i])/sizeof(LAYOUT[i][0]);
+    for (int j=0; j<=row_size-1; j++) {
+      PRESSED[i][j] = digitalRead(LAYOUT[i][j]);
+    }
+  }
+}
+
+
+void setup() {
+  // Pin Declarations
+  pinMode(RXLED, OUTPUT);
+  pinMode(VAR_RESIST_PIN, INPUT);
+  pinMode(DEBUG_SWITCH_PIN, INPUT);
+  for (int i=0; i<= 3; i++) {
+    int row_size = sizeof(LAYOUT[i])/sizeof(LAYOUT[i][0]);
+    for (int j=0; j<=row_size-1; j++) {
+      pinMode(LAYOUT[i][j], INPUT);
+    }
+  }
+
+  // Turn Off the LEDs
+  digitalWrite(RXLED, HIGH);
+  TXLED0;
+
+  Keyboard.begin();
+}
+
+void loop() {
+
+  // while (1) {
+  //   Keyboard.write('A');
+  // }
+
+  // Register key presses
+  registerKeys();
+
+  // Scan for key presses
+  for (int i=0; i<= 3; i++) {
+    int row_size = sizeof(PRESSED[i])/sizeof(PRESSED[i][0]);
+    for (int j=0; j<=row_size-1; j++) {
+      if (PRESSED[i][j]) {
+        Keyboard.println(EFFECTS[i][j]);
+        digitalWrite(RXLED, LOW);
+        delay(10);
+        // Keyboard.release(EFFECTS[i][j]);
+        digitalWrite(RXLED, HIGH);
+      }
+    }
+  }
+
+  // // digitalWrite(RXLED, HIGH);
+  // TXLED1;
+  // delay(100);
+  // // digitalWrite(RXLED, LOW);
+  // TXLED0;
+  // delay(100);
+}
