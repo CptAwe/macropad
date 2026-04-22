@@ -1,9 +1,10 @@
 #include <Arduino.h>
 #include "Keyboard.h"
 
-// #include <helpers.h>
+#include <effects.h>
 
 #define RXLED 17
+
 
 int LAYOUT[4][4] = {
   {15, 14, 16, 10},
@@ -20,11 +21,11 @@ int PRESSED[4][4] = {
   {   0   }
 };
 
-String EFFECTS[4][4] = {
-  {"0", "1", "2", "3"},
-  {"4", "5", "6"},
-  {"7", "8", "9"},
-  {    "10"   }
+int EFFECTS[4][4] = {
+  {0, 0, 0, 0},
+  {0, 0, 0},
+  {0, 0, 0},
+  {   0   }
 };
 
 int DEBUG_SWITCH_PIN = 2;
@@ -41,6 +42,10 @@ void registerKeys() {
   }
 }
 
+bool readKey(int row, int column) {
+  PRESSED[row][column] = digitalRead(LAYOUT[row][column]);
+  return PRESSED[row][column];
+}
 
 void setup() {
   // Pin Declarations
@@ -75,11 +80,17 @@ void loop() {
     int row_size = sizeof(PRESSED[i])/sizeof(PRESSED[i][0]);
     for (int j=0; j<=row_size-1; j++) {
       if (PRESSED[i][j]) {
-        Keyboard.println(EFFECTS[i][j]);
+        Effects.toggleCapsLock();
+        // DEBUGGING
         digitalWrite(RXLED, LOW);
-        delay(10);
-        // Keyboard.release(EFFECTS[i][j]);
-        digitalWrite(RXLED, HIGH);
+
+        // Wait for the key to release
+        while (readKey(i, j)){
+          delay(10);
+        }
+        
+        // DEBUGGING
+        // digitalWrite(RXLED, HIGH);
       }
     }
   }
