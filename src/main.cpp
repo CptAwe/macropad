@@ -6,13 +6,26 @@
 #define RXLED 17
 
 
+// Type of array of effect functions
+using EffectFunctionArray = void (Effects_::*)();
+
+// Functions for each button
+EffectFunctionArray EFFECTS[4][4] = {
+  { &Effects_::NoEffect, &Effects_::NoEffect, &Effects_::NoEffect, &Effects_::NoEffect},
+  { &Effects_::NoEffect, &Effects_::NoEffect, &Effects_::NoEffect                     },
+  { &Effects_::NoEffect, &Effects_::NoEffect, &Effects_::NoEffect                     },
+  {                      &Effects_::toggleCapsLock                                    }
+};
+
+int DEBUG_SWITCH_PIN = 2;
+int VAR_RESIST_PIN = A0;
+
 int LAYOUT[4][4] = {
   {15, 14, 16, 10},
   { 8 , 7,  6},
   { 5,  4,  3},
   {     2    }
 };
-int VAR_RESIST_PIN = A0;
 
 int PRESSED[4][4] = {
   {0, 0, 0, 0},
@@ -20,15 +33,6 @@ int PRESSED[4][4] = {
   {0, 0, 0},
   {   0   }
 };
-
-int EFFECTS[4][4] = {
-  {0, 0, 0, 0},
-  {0, 0, 0},
-  {0, 0, 0},
-  {   0   }
-};
-
-int DEBUG_SWITCH_PIN = 2;
 
 void registerKeys() {
   /**
