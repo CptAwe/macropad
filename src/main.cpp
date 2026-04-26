@@ -5,7 +5,7 @@
  *  TXLED is used for debugging. Avoid using it.
  */
 #include <Arduino.h>
-#include "Keyboard.h"
+#include "HID-Project.h"
 
 #include <effects.h>
 

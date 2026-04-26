@@ -1,5 +1,5 @@
 #include "effects.h"
-#include "Keyboard.h"
+#include "HID-Project.h"
 
 #define KEY_VOLUMEUP 0x80
 #define KEY_VOLUMEDOWN 0x81
@@ -20,9 +20,7 @@ void Effects_::NoEffect() {
 }
 
 void Effects_::toggleCapsLock() {
-    Keyboard.press(KEY_CAPS_LOCK);
-    delay(100);
-    Keyboard.release(KEY_CAPS_LOCK);
+    BootKeyboard.write(KEY_CAPS_LOCK);
 }
 
 void Effects_::variableVolumeControl(int percentage) {
@@ -35,6 +33,5 @@ void Effects_::variableVolumeControl(int percentage) {
 }
 
 void Effects_::toggleMute() {
-    Keyboard.press(KEY_VOLUMETOGGLEMUTE);
-    Keyboard.release(KEY_VOLUMETOGGLEMUTE);
+    BootKeyboard.write(MEDIA_VOL_MUTE);
 }
