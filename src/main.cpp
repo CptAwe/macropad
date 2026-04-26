@@ -1,3 +1,9 @@
+/**
+ * MacroPad
+ * 
+ * Notes:
+ *  TXLED is used for debugging. Avoid using it.
+ */
 #include <Arduino.h>
 #include "Keyboard.h"
 
@@ -11,10 +17,12 @@ using EffectFunctionArray = void (Effects_::*)();
 
 // Functions for each button
 EffectFunctionArray EFFECTS[4][4] = {
-  { &Effects_::NoEffect, &Effects_::NoEffect, &Effects_::NoEffect, &Effects_::NoEffect},
-  { &Effects_::NoEffect, &Effects_::NoEffect, &Effects_::NoEffect                     },
-  { &Effects_::NoEffect, &Effects_::NoEffect, &Effects_::NoEffect                     },
-  {                      &Effects_::toggleCapsLock                                    }
+  { &Effects_::NoEffect,          &Effects_::NoEffect,          &Effects_::NoEffect,          &Effects_::NoEffect},
+  { &Effects_::NoEffect,          &Effects_::NoEffect,          &Effects_::NoEffect                              },
+  { &Effects_::NoEffect,          &Effects_::toggleCapsLock,    &Effects_::toggleMute                            },
+
+  // Switch
+  {                      &Effects_::NoEffect                                          }
 };
 
 int DEBUG_SWITCH_PIN = 2;
@@ -51,6 +59,16 @@ bool readKey(int row, int column) {
   return PRESSED[row][column];
 }
 
+int readVarResistor() {
+  return analogRead(VAR_RESIST_PIN);
+}
+
+void registerVarResistor() {
+  // TODO: Calculate percentage
+  int percentage = 0;
+  Effects.variableVolumeControl(percentage);
+}
+
 void setup() {
   // Pin Declarations
   pinMode(RXLED, OUTPUT);
@@ -72,37 +90,27 @@ void setup() {
 
 void loop() {
 
-  // while (1) {
-  //   Keyboard.write('A');
-  // }
-
   // Register key presses
   registerKeys();
+  // registerVarResistor();
 
   // Scan for key presses
   for (int i=0; i<= 3; i++) {
     int row_size = sizeof(PRESSED[i])/sizeof(PRESSED[i][0]);
     for (int j=0; j<=row_size-1; j++) {
       if (PRESSED[i][j]) {
-        Effects.toggleCapsLock();
-        // DEBUGGING
-        digitalWrite(RXLED, LOW);
+
+        // Apply the effect
+        (Effects_().*EFFECTS[i][j])();
+        
+        // digitalWrite(RXLED, LOW);// DEBUGGING
 
         // Wait for the key to release
         while (readKey(i, j)){
           delay(10);
         }
-        
-        // DEBUGGING
-        // digitalWrite(RXLED, HIGH);
+        // digitalWrite(RXLED, HIGH);// DEBUGGING
       }
     }
   }
-
-  // // digitalWrite(RXLED, HIGH);
-  // TXLED1;
-  // delay(100);
-  // // digitalWrite(RXLED, LOW);
-  // TXLED0;
-  // delay(100);
 }
