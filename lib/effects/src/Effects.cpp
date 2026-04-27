@@ -5,7 +5,11 @@
 #define KEY_VOLUMEDOWN 0x81
 #define KEY_VOLUMETOGGLEMUTE 0xE2
 
-void Effects_::NoEffect() {
+Effects::Effects() {
+    Effects::ENABLE = true;
+}
+
+void Effects::NoEffect() {
     /**
      * No operation, just blink an LED 3 times
      */
@@ -19,19 +23,22 @@ void Effects_::NoEffect() {
     }
 }
 
-void Effects_::toggleCapsLock() {
+void Effects::toggleCapsLock() {
+    if (not Effects::ENABLE) {Effects::NoEffect();}
     BootKeyboard.write(KEY_CAPS_LOCK);
 }
 
-void Effects_::variableVolumeControl(int percentage) {
+void Effects::variableVolumeControl(int percentage) {
     // TODO: Control the volume based on input percentage
     /**
      * On init, set the volume on the percentage.
      * Split the scale into parts (with buffer zones).
      * If its in the buffer zone, make no change, otherwise apply the change.
      */
+    if (!Effects::ENABLE) {Effects::NoEffect();}
 }
 
-void Effects_::toggleMute() {
+void Effects::toggleMute() {
+    if (not Effects::ENABLE) {Effects::NoEffect();}
     BootKeyboard.write(MEDIA_VOL_MUTE);
 }

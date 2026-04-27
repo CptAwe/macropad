@@ -2,13 +2,15 @@
 
 #include <Arduino.h>
 
-class Effects_ {
+class Effects {
 public:
-    // Effects();
+    bool ENABLE = true;
+
+    Effects();
     void NoEffect();
     void toggleCapsLock();
     void variableVolumeControl(int percentage);
     void toggleMute();
 };
 
-extern Effects_ Effects;
+// extern Effects_ Effects;

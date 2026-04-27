@@ -11,21 +11,19 @@
 
 #define RXLED 17
 
+Effects effect = Effects();
 
 // Type of array of effect functions
-using EffectFunctionArray = void (Effects_::*)();
+using EffectFunctionArray = void (Effects::*)();
 
 // Functions for each button
-EffectFunctionArray EFFECTS[4][4] = {
-  { &Effects_::NoEffect,          &Effects_::NoEffect,          &Effects_::NoEffect,          &Effects_::NoEffect},
-  { &Effects_::NoEffect,          &Effects_::NoEffect,          &Effects_::NoEffect                              },
-  { &Effects_::NoEffect,          &Effects_::toggleCapsLock,    &Effects_::toggleMute                            },
-
-  // Switch
-  {                      &Effects_::NoEffect                                          }
+EffectFunctionArray EFFECTS[3][4] = {
+  { &Effects::NoEffect,          &Effects::NoEffect,          &Effects::NoEffect,          &Effects::NoEffect},
+  { &Effects::NoEffect,          &Effects::NoEffect,          &Effects::NoEffect                              },
+  { &Effects::NoEffect,          &Effects::toggleCapsLock,    &Effects::toggleMute                            }
 };
 
-int DEBUG_SWITCH_PIN = 2;
+int SWITCH_PIN = 2;
 int VAR_RESIST_PIN = A0;
 
 int LAYOUT[4][4] = {
@@ -35,14 +33,13 @@ int LAYOUT[4][4] = {
   {     2    }
 };
 
-int PRESSED[4][4] = {
+int PRESSED[3][4] = {
   {0, 0, 0, 0},
   {0, 0, 0},
-  {0, 0, 0},
-  {   0   }
+  {0, 0, 0}
 };
 
-void registerKeys() {
+void readAllKeys() {
   /**
    * Populate the PRESSED array that saves what key was pressed
    */
@@ -60,23 +57,29 @@ bool readKey(int row, int column) {
 }
 
 int readVarResistor() {
-  return analogRead(VAR_RESIST_PIN);
+  int raw_value = analogRead(VAR_RESIST_PIN);
+  int percentage = map(
+    raw_value,
+    0, 1024,
+    100, 1000
+  );
+
+  return percentage;
 }
 
-void registerVarResistor() {
-  // TODO: Calculate percentage
-  int percentage = 0;
-  Effects.variableVolumeControl(percentage);
+bool readSwitch() {
+  return digitalRead(SWITCH_PIN);
 }
 
 void setup() {
   // Pin Declarations
   pinMode(RXLED, OUTPUT);
   pinMode(VAR_RESIST_PIN, INPUT);
-  pinMode(DEBUG_SWITCH_PIN, INPUT);
-  for (int i=0; i<= 3; i++) {
+  pinMode(SWITCH_PIN, INPUT);
+  int row_count = 3;
+  for (int i=0; i<row_count; i++) {
     int row_size = sizeof(LAYOUT[i])/sizeof(LAYOUT[i][0]);
-    for (int j=0; j<=row_size-1; j++) {
+    for (int j=0; j<row_size; j++) {
       pinMode(LAYOUT[i][j], INPUT);
     }
   }
@@ -90,18 +93,37 @@ void setup() {
 
 void loop() {
 
-  // Register key presses
-  registerKeys();
-  // registerVarResistor();
+  while (true) {
+    effect.ENABLE = readSwitch();
+    if (!effect.ENABLE) {
+      continue;
+    }
+    break;
+  }
+
+  effect.ENABLE = readSwitch();
+  readAllKeys();
+  readVarResistor();
+
+  // Test the variable resistor
+  // while (true){
+  //   int debugdelay = readVarResistor();
+  //   digitalWrite(RXLED, LOW);// DEBUGGING
+  //   delay(debugdelay);
+  //   digitalWrite(RXLED, HIGH);// DEBUGGING
+  //   delay(debugdelay);
+  // }
+  
 
   // Scan for key presses
-  for (int i=0; i<= 3; i++) {
+  int row_count = 3;
+  for (int i=0; i<row_count; i++) {
     int row_size = sizeof(PRESSED[i])/sizeof(PRESSED[i][0]);
-    for (int j=0; j<=row_size-1; j++) {
+    for (int j=0; j<row_size; j++) {
       if (PRESSED[i][j]) {
 
         // Apply the effect
-        (Effects_().*EFFECTS[i][j])();
+        (Effects().*EFFECTS[i][j])();
         
         // digitalWrite(RXLED, LOW);// DEBUGGING
 
