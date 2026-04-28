@@ -1,6 +1,6 @@
 # MacroPad
 
-A custom, open source macro pad based on the Sparkfun Micro Pro 5V/16MHz and the Nicohood HID library
+A custom, open source macro pad based on the Sparkfun Micro Pro 5V/16MHz and the [Nicohood HID](https://github.com/NicoHood/HID) library
 
 ![alt text](readme_files/image.png)
 
