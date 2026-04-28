@@ -18,9 +18,9 @@ using EffectFunctionArray = void (Effects::*)();
 
 // Functions for each button
 EffectFunctionArray EFFECTS[3][4] = {
-  { &Effects::NoEffect,          &Effects::NoEffect,          &Effects::NoEffect,          &Effects::NoEffect},
-  { &Effects::NoEffect,          &Effects::NoEffect,          &Effects::NoEffect                              },
-  { &Effects::NoEffect,          &Effects::toggleCapsLock,    &Effects::toggleMute                            }
+  { &Effects::CollapseWindows,          &Effects::mediaPlayPauseToggle,          &Effects::volumeUp,          &Effects::openTaskManager},
+  { &Effects::Lock,          &Effects::toggleMic,          &Effects::toggleVolumeMute                             },
+  { &Effects::mediaPrevious,          &Effects::mediaNext,    &Effects::volumeDown                           }
 };
 
 int SWITCH_PIN = 2;
@@ -93,6 +93,7 @@ void setup() {
 
 void loop() {
 
+  // Pause everything if the switch is activated
   while (true) {
     effect.ENABLE = readSwitch();
     if (!effect.ENABLE) {

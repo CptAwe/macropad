@@ -10,7 +10,16 @@ public:
     void NoEffect();
     void toggleCapsLock();
     void variableVolumeControl(int percentage);
-    void toggleMute();
+    void toggleVolumeMute();
+    void volumeUp();
+    void volumeDown();
+    void CollapseWindows();
+    void Lock();
+    void toggleMic();
+    void openTaskManager();
+    void mediaPlayPauseToggle();
+    void mediaNext();
+    void mediaPrevious();
 };
 
 // extern Effects_ Effects;
