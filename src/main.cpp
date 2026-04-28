@@ -11,26 +11,25 @@
 
 #define RXLED 17
 
-Effects effect = Effects();
+// Effects effect = Effects();
 
 // Type of array of effect functions
 using EffectFunctionArray = void (Effects::*)();
 
 // Functions for each button
 EffectFunctionArray EFFECTS[3][4] = {
-  { &Effects::CollapseWindows,          &Effects::mediaPlayPauseToggle,          &Effects::volumeUp,          &Effects::openTaskManager},
-  { &Effects::Lock,          &Effects::toggleMic,          &Effects::toggleVolumeMute                             },
-  { &Effects::mediaPrevious,          &Effects::mediaNext,    &Effects::volumeDown                           }
+  { &Effects::CollapseWindows,  &Effects::mediaPlayPauseToggle,  &Effects::volumeUp,          &Effects::openTaskManager},
+  { &Effects::Lock,             &Effects::toggleMic,             &Effects::toggleVolumeMute                            },
+  { &Effects::mediaPrevious,    &Effects::mediaNext,             &Effects::volumeDown                                  }
 };
 
 int SWITCH_PIN = 2;
 int VAR_RESIST_PIN = A0;
 
-int LAYOUT[4][4] = {
+int LAYOUT[3][4] = {
   {15, 14, 16, 10},
   { 8 , 7,  6},
-  { 5,  4,  3},
-  {     2    }
+  { 5,  4,  3}
 };
 
 int PRESSED[3][4] = {
@@ -43,9 +42,9 @@ void readAllKeys() {
   /**
    * Populate the PRESSED array that saves what key was pressed
    */
-  for (int i=0; i<= 3; i++) {
+  for (int i=0; i<3; i++) {
     int row_size = sizeof(LAYOUT[i])/sizeof(LAYOUT[i][0]);
-    for (int j=0; j<=row_size-1; j++) {
+    for (int j=0; j<row_size; j++) {
       PRESSED[i][j] = digitalRead(LAYOUT[i][j]);
     }
   }
@@ -94,15 +93,15 @@ void setup() {
 void loop() {
 
   // Pause everything if the switch is activated
-  while (true) {
-    effect.ENABLE = readSwitch();
-    if (!effect.ENABLE) {
-      continue;
-    }
-    break;
-  }
+  // while (true) {
+  //   effect.ENABLE = readSwitch();
+  //   if (!effect.ENABLE) {
+  //     continue;
+  //   }
+  //   break;
+  // }
 
-  effect.ENABLE = readSwitch();
+  Effects::ENABLE = readSwitch();
   readAllKeys();
   readVarResistor();
 

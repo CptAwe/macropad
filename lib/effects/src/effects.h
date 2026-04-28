@@ -4,9 +4,9 @@
 
 class Effects {
 public:
-    bool ENABLE = true;
+    static bool ENABLE;
 
-    Effects();
+    // Effects();
     void NoEffect();
     void toggleCapsLock();
     void variableVolumeControl(int percentage);

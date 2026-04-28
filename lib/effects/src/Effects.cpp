@@ -5,9 +5,8 @@
 #define KEY_VOLUMEDOWN 0x81
 #define KEY_VOLUMETOGGLEMUTE 0xE2
 
-Effects::Effects() {
-    Effects::ENABLE = true;
-}
+
+bool Effects::ENABLE = true;
 
 void Effects::NoEffect() {
     /**
